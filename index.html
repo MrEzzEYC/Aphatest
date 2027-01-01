@@ -239,7 +239,7 @@ draw();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').
 const space=q('space'),astro=q('astro'),world=document.createElement('div');world.id='world';
 [...space.children].forEach(c=>{if(!['msg','back'].includes(c.id))world.append(c)});space.prepend(world);
 astro.innerHTML='<img alt="">';const im=astro.firstChild;
-function use(k){kind=k;try{localStorage.setItem('astro',k)}catch(e){}q('suit').innerHTML='<img src="art/'+k+'i0.webp" alt="">My suit';im.src='art/'+k+'0.webp';for(let i=0;i<(k=='g'?N:8);i++)new Image().src='art/'+k+i+'.webp';for(let i=0;i<8;i++)new Image().src='art/'+k+'i'+i+'.webp'}
+function use(k){kind=k;try{localStorage.setItem('astro',k)}catch(e){}q('suit').innerHTML='<img src="art/'+k+'i0.webp" alt="">My suit';im.src='art/'+k+'0.webp';for(let i=0;i<N;i++)new Image().src='art/'+k+i+'.webp';for(let i=0;i<8;i++)new Image().src='art/'+k+'i'+i+'.webp'}
 use(kind);
 document.addEventListener('click',e=>{if(e.target.id=='go'&&!ok){e.stopImmediatePropagation();q('pick').hidden=false}},true);
 q('pick').onclick=e=>{const b=e.target.closest('button');if(!b)return;use(b.dataset.k);q('pick').hidden=true;ok=true;q('go').click();ok=false};
@@ -263,7 +263,7 @@ if(held){astro.style.left=Math.max(4,Math.min(96,parseFloat(astro.style.left)+jx
 const w=world.offsetWidth,h=world.offsetHeight,x=astro.offsetLeft,y=astro.offsetTop,s=getComputedStyle(astro),cx=parseFloat(s.left),cy=parseFloat(s.top)+parseFloat(s.marginTop||0);
 const vx=px===null?0:(cx-px)/dt,vy=px===null?0:(cy-py)/dt;px=cx;py=cy;
 if(Math.hypot(vx,vy)>20){if(Math.abs(vx)>20)dir=vx>0?1:-1;yaw+=(Math.atan2(Math.abs(vx),vy)/Math.PI*(N-1)-yaw)*Math.min(1,dt*6)}else yaw+=(0-yaw)*Math.min(1,dt*2);
-const src='art/'+kind+(kind=='g'?Math.max(0,Math.min(N-1,Math.round(yaw))):Math.max(0,Math.min(7,Math.round(yaw/(N-1)*7))))+'.webp';if(src!=shown){shown=src;im.src=src}
+const src='art/'+kind+Math.max(0,Math.min(N-1,Math.round(yaw)))+'.webp';if(src!=shown){shown=src;im.src=src;im.style.height=kind=='b'?'33vh':'24vh'}
 im.style.transform=`translate(-50%,calc(-50% + ${Math.sin(ms/500)*6}px)) scaleX(${dir})`;
 const vw=space.clientWidth,vh=space.clientHeight,tx=Math.min(0,Math.max(vw-w*z,vw/2-cx*z)),ty=Math.min(0,Math.max(vh-h*z,vh/2-cy*z));world.style.transform=`translate(${tx}px,${ty}px) scale(${z})`})})();</script>
 </body></html>
